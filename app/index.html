@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettleSafe — Escrowed Invoice Payments in tUSD8 on Aevum Testnet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SettleSafe</h1>
+      <p class="tagline">Escrowed invoice payments in <strong>tUSD8</strong> on QDay Aevum Testnet</p>
+    </div>
+  </div>
+  <div class="wallet-box">
+    <div id="netBadge" class="badge">Aevum Testnet · chain 44005</div>
+    <div id="balances" class="balances"></div>
+    <button id="connectBtn">Connect wallet</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <section class="card">
+    <h2>1 · Create an invoice <span class="role">seller</span></h2>
+    <p class="hint">You are the seller. The buyer funds the invoice into escrow — the money is
+      locked by the contract, never sent straight to you, until the work is confirmed.</p>
+    <label>Buyer address <input id="fBuyer" placeholder="0x…"></label>
+    <label>Arbiter address <input id="fArbiter" placeholder="0x… (neutral third party)"></label>
+    <label>Amount (tUSD8) <input id="fAmount" type="number" min="0" step="0.000001" placeholder="250.00"></label>
+    <label>Description <input id="fDesc" placeholder="What is this invoice for? (stored on-chain)"></label>
+    <div class="row">
+      <label>Pay window (hours) <input id="fPayH" type="number" value="24" min="1"></label>
+      <label>Deliver window (hours) <input id="fDelH" type="number" value="48" min="1"></label>
+      <label>Review window (hours) <input id="fRevH" type="number" value="72" min="1"></label>
+    </div>
+    <button id="createBtn" class="primary">Create invoice</button>
+    <div id="createOut" class="out"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Invoice</h2>
+    <div class="row">
+      <label>Invoice ID <input id="lookupId" type="number" min="0" value="0"></label>
+      <button id="loadBtn">Load</button>
+      <button id="refreshBtn">Refresh</button>
+    </div>
+    <div id="invoiceBox" class="invoice-box">
+      <p class="hint">Load an invoice to see its terms, status and the actions available to your wallet.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Recent invoices</h2>
+    <div id="listBox" class="list-box"><p class="hint">Loading…</p></div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Escrow contract: <a id="escrowLink" href="#" target="_blank" rel="noopener"><code id="escrowAddr"></code></a> ·
+    tUSD8: <a href="https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483" target="_blank" rel="noopener"><code>0x4565…3483</code></a> ·
+    Need test funds? <a href="https://faucet.qday.info" target="_blank" rel="noopener">QDay faucet</a>
+  </p>
+  <p class="fineprint">SettleSafe is a demo on Aevum Testnet — tUSD8 and tQDAY are test tokens with no monetary value.</p>
+</footer>
+
+<script src="vendor/ethers.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Third-party components used by SettleSafe:
+
+1. ethers.js v6.13.4 — app/vendor/ethers.min.js
+   Copyright (c) 2019 Richard Moore (ricmoo.eth)
+   License: MIT — https://github.com/ethers-io/ethers.js/blob/main/LICENSE.md
+   Used as a browser library for wallet and contract interaction. The file is
+   vendored so the demo runs without any CDN.
+
+2. Foundry (forge / cast / anvil) — build & test tooling only, not shipped in
+   the app. Copyright the Foundry authors. License: MIT / Apache-2.0.
+
+Everything else in this repository was written for the Aevum Builder
+Challenge #1 during its build window (Nov 16 – Dec 11, 2026).
