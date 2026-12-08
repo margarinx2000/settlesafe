@@ -94,15 +94,13 @@ ESCROW=0x<deployed> SELLER_KEY=0x… BUYER_KEY=0x… ARBITER_KEY=0x… ./script/
 
 ## Deployment & on-chain proof
 
-> **Status (2026-11-19): deployment pending testnet funding.** The QDay on-chain
-> faucet contract (0xE5074CBbd046AFb491EB8692abD6cF7ECCC6dEE5) is currently
-> `paused` with a zero balance (the owner paused it on 2026-10-20), so claims
-> revert with `EnforcedPause`. The remaining funding routes (web faucet at
-> faucet.qday.info, the QDay Discord `/faucet`, or the community faucet) all
-> need a browser/captcha or a Discord account. As soon as the three demo
-> addresses below hold tQDAY + tUSD8, `script/deploy.sh` and
-> `script/live-flow.sh` produce the deployment and proof hashes, which belong
-> in this section.
+> **Status (2026-12-08): DEPLOYED and proven live on Aevum testnet.** The QDay
+> on-chain faucet contract (0xE5074CBbd046AFb491EB8692abD6cF7ECCC6dEE5) is
+> still `paused` with a zero balance, so the demo wallets were funded through
+> the QDay Discord `/faucet` instead (1 tQDAY + 5 tUSD8 to the buyer, then
+> tQDAY redistributed to the seller and arbiter for gas). Deployment and all
+> proof flows below were executed on 2026-12-08; every hash links to the
+> Aevum testnet explorer.
 
 Demo actors (fresh throwaway testnet keys, generated for this challenge only):
 
@@ -114,10 +112,12 @@ Demo actors (fresh throwaway testnet keys, generated for this challenge only):
 
 | Item | Address / tx |
 |---|---|
-| SettleSafeEscrow | _pending funding_ |
+| SettleSafeEscrow | [`0xAd92634cCf79c917e6Ef6C4Cd9A9F09AFA80721d`](https://explorer-test.qday.info/address/0xAd92634cCf79c917e6Ef6C4Cd9A9F09AFA80721d) — deploy tx [`0xd7a69f93…50eec`](https://explorer-test.qday.info/tx/0xd7a69f9315fefc8ac454a2171696a70557d6493c73c4298888fbbce5bd350eec) |
 | tUSD8 (official) | `0x456569838f1d43009A91ebA4263147Afd7233483` |
-| Flow A txs (create/fund/deliver/release) | _pending funding_ |
-| Flow B txs (create/fund/refund) | _pending funding_ |
+| Flow A (invoice 0, 2.5 tUSD8, create/fund/deliver/release) | create [`0xa9c19968…7f6e7`](https://explorer-test.qday.info/tx/0xa9c19968fad4f4b39b1ed8fa3f9c1d574c434faa6d439529c7bfacf724c7f6e7) · fund [`0x177329b1…388bf`](https://explorer-test.qday.info/tx/0x177329b19025ebb671bef7c0534ddcf0dbcc10f42d016a3278a1482b520388bf) · deliver [`0x4d7fc3d4…0fd1c`](https://explorer-test.qday.info/tx/0x4d7fc3d45f0b108d9d0cf275d1d5bcc1ea032f0e2703ed1d8850ec324ec0fd1c) · release [`0xb4ccf5e8…3a215`](https://explorer-test.qday.info/tx/0xb4ccf5e833a84f295999821092dfe36b21a4cd1d04524732dec685dc6c03a215) — final status **Released** |
+| Flow B (invoice 1, 1.25 tUSD8, refund path) | create [`0xbfda8747…fe0b4`](https://explorer-test.qday.info/tx/0xbfda87479a9bb9d40ba12969de0e12672522af3ec15120db558d047c1affe0b4) · fund [`0xd302aad0…fff34`](https://explorer-test.qday.info/tx/0xd302aad057ef15542c19191577bbb2614932c90693706d5e8fecba65d88fff34) — funded and escrowed; its delivery deadline is anchored to the 24 h pay window, so `refundAfterDeadline` unlocks ~2026-12-09 15:20 WIB. The completed refund proof is Flow B2 below. |
+| Flow B2 (invoice 3, 1.0 tUSD8, short windows, refund completed) | create [`0x1b3b2797…90eb`](https://explorer-test.qday.info/tx/0x1b3b27977a5545c4779659e09786a3e1834cb556c3354f369f940b8f76d590eb) · fund [`0xab55e986…faa7d`](https://explorer-test.qday.info/tx/0xab55e986266f49847ed51be6d646fbf69126b781034299cd2be3236c0e3faa7d) · refund [`0x8a9c54aa…0cc7b`](https://explorer-test.qday.info/tx/0x8a9c54aa3451d772bc876288235c33c0fd4022a8484720c754140aa728b0cc7b) — final status **Refunded** |
+| Flow C (invoice 2, 0.5 tUSD8, dispute path) | create [`0x4d3aea21…904de0`](https://explorer-test.qday.info/tx/0x4d3aea215cc8421ffb461fd113fc057cb363ad0a1c7da86c02a0253548904de0) · fund [`0xb940ac8b…6f8d8`](https://explorer-test.qday.info/tx/0xb940ac8b07386f3f78b9ac8b75a90799188629dc190b8cfdd9093b60dba6f8d8) · dispute [`0x4d94d4ab…23794`](https://explorer-test.qday.info/tx/0x4d94d4ab6016722c89bcdecf20eb0d5de5761ac30e632901c983b1495de23794) · arbiter resolves (refund) [`0x26f5d34f…60cd`](https://explorer-test.qday.info/tx/0x26f5d34f5b5364464667b8645066804a9752fb62362c8aa5b976ce84c45e60cd) — final status **Refunded** |
 
 Network: QDay Aevum Testnet · chain ID 44005 · RPC https://rpc-test.qday.info · Explorer https://explorer-test.qday.info
 

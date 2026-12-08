@@ -8,5 +8,5 @@ window.SETTLESAFE_CONFIG = {
   explorerUrl: "https://explorer-test.qday.info",
   nativeSymbol: "tQDAY",
   tusd8Address: "0x456569838f1d43009A91ebA4263147Afd7233483",
-  escrowAddress: "0x0000000000000000000000000000000000000000" // TODO: set after deploy
+  escrowAddress: "0xAd92634cCf79c917e6Ef6C4Cd9A9F09AFA80721d" // deployed 2026-12-08
 };

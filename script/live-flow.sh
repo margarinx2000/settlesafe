@@ -4,6 +4,15 @@
 # Flow A (happy path):  create -> fund -> deliver -> release
 # Flow B (refund path): create -> fund -> wait out delivery window -> refund
 #
+# NOTE on Flow B timing: the contract sets deliverDeadline =
+# payDeadline + deliverWindow (both anchored at creation), so a refund only
+# unlocks after payWindow + deliverWindow seconds. The shipped Flow B uses
+# payWindow=86400, so its refund unlocks ~24 h after creation — the 100 s
+# sleep below is NOT enough for that invoice. For a same-session refund
+# proof, create the invoice with short windows instead (e.g. payWindow=180,
+# deliverWindow=120, fund immediately, wait ~5 min, then refund). That is
+# exactly what "Flow B2" in the README deployment table did on 2026-12-08.
+#
 # Required env:
 #   ESCROW        deployed SettleSafeEscrow address
 #   SELLER_KEY    seller private key (creates invoices, marks delivered)
@@ -34,7 +43,7 @@ echo "seller=$SELLER buyer=$BUYER arbiter=$ARBITER escrow=$ESCROW"
 
 send() { # send <key> <to> <sig> [args...] -> prints tx hash
   local key="$1"; shift
-  cast send --rpc-url "$RPC_URL" --private-key "$key" "$@" --json | python3 -c "import json,sys; print(json.load(sys.stdin)['transactionHash'])"
+  cast send --rpc-url "$RPC_URL" --private-key "$key" --legacy "$@" --json | python3 -c "import json,sys; print(json.load(sys.stdin)['transactionHash'])"
 }
 
 echo "--- Flow A: create -> fund -> deliver -> release"
